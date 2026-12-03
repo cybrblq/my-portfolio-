@@ -93,7 +93,8 @@ img{display:block;max-width:100%}
 .row-media.light{background:var(--soft)}
 .row-media.dark{background:#1A1A1A}
 .row-media img{border-radius:14px 14px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.fan img{width:30%;transform:translateY(16px) rotate(-4deg);transition:transform .5s var(--ease)}
+.row-media.fan{height:auto;padding-top:40px}
+.fan img{width:30%;height:auto;align-self:flex-end;transform:translateY(16px) rotate(-4deg);transition:transform .5s var(--ease)}
 .fan img:nth-child(2){width:32%;transform:none}
 .fan img:nth-child(3){transform:translateY(16px) rotate(4deg)}
 a.row:hover .fan img:nth-child(1){transform:translateY(6px) rotate(-7deg)}
@@ -138,7 +139,8 @@ a.row:hover .fan img:nth-child(3){transform:translateY(6px) rotate(7deg)}
 
 /* stack */
 .stack{padding-top:24px;padding-bottom:96px}
-.stack mark{background:var(--accent);color:inherit;padding:0 .16em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.stack .huge{line-height:1.08}
+.stack mark{background:var(--accent);color:inherit;padding:0 .16em;border-radius:.18em;white-space:nowrap;display:inline-block;line-height:1.02}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .chips li{padding:12px 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:16px;font-weight:500}
 
@@ -175,6 +177,9 @@ a.row:hover .fan img:nth-child(3){transform:translateY(6px) rotate(7deg)}
   .hero-foot{margin-top:32px}
   .headline em{-webkit-text-stroke-width:1.5px}
   .row-media{height:230px;padding:18px 18px 0;gap:10px}
+  .row-media.fan{height:auto;padding:28px 12px 0;gap:6px}
+  .fan img{width:32%}
+  .fan img:nth-child(2){width:34%}
   .phone{width:180px;height:212px}
   .also{padding:26px 22px}
   .flow{padding:22px}
