@@ -207,11 +207,11 @@ a.row:hover .fan img:nth-child(3){transform:translateY(6px) rotate(7deg)}
 .clip-frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--soft);cursor:pointer}
 .clip-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--ink);pointer-events:none}
 .clip-frame video{display:block;width:100%;height:100%;object-fit:cover}
-.clip-hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(13,13,13,.06);transition:opacity .3s var(--ease);pointer-events:none}
-.clip-play{width:52px;height:52px;border-radius:50%;background:var(--ink);position:relative;transition:transform .3s var(--ease)}
-.clip-play::before{content:"";position:absolute;left:21px;top:17px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent var(--paper)}
-.clip-hint-text{font-size:12px;font-weight:600;background:var(--paper);color:var(--ink);padding:4px 10px;border-radius:999px}
-.clip-frame:hover .clip-play{transform:scale(1.08)}
+.clip-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .3s var(--ease);pointer-events:none}
+.clip-play{width:38px;height:38px;border-radius:50%;background:rgba(13,13,13,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);position:relative;transition:transform .3s var(--ease),background-color .3s}
+.clip-play::before{content:"";position:absolute;left:15px;top:12px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent rgba(255,255,255,.95)}
+.clip-hint-text{order:3;margin-top:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.clip-frame:hover .clip-play{transform:scale(1.08);background:rgba(13,13,13,.6)}
 .clip.is-playing .clip-hint{opacity:0}
 .clip-sound{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border:0;padding:0;cursor:pointer;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s}
 .clip-sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -230,18 +230,27 @@ a.row:hover .fan img:nth-child(3){transform:translateY(6px) rotate(7deg)}
 @media (max-width:600px){
   .notes-videos{gap:12px;max-width:340px}
   .clip-frame{border-radius:12px}
-  .clip-play{width:44px;height:44px}
-  .clip-play::before{left:18px;top:14px;border-width:8px 0 8px 12px}
   .clip-sound{right:8px;bottom:8px;width:32px;height:32px}
 }
-.notes-links .pill.dark:hover{background:var(--accent);color:var(--ink)}
-.notes-links .pill.line:hover{background:var(--card);color:var(--ink)}
+.notes-links .pill.dark:hover{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 
 /* What I ship with: tool details on hover */
 .chips li{position:relative;cursor:default;transition:background-color .2s,color .2s}
 .chips li:hover,.chips li:focus-visible{background:var(--ink);color:var(--paper)}
 .chips li:focus-visible{outline:none}
-.chips .tip{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(260px,80vw);background:var(--accent);color:var(--ink);font-size:14px;font-weight:500;line-height:1.4;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink);display:none;pointer-events:none;z-index:5;white-space:normal}
-.chips .tip.flip{left:auto;right:0}
-.chips li:hover .tip,.chips li:focus .tip{display:block;animation:tip-in .2s var(--ease)}
-@keyframes tip-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chips .tip{position:absolute;left:50%;bottom:calc(100% + 12px);width:max-content;max-width:min(240px,78vw);background:rgba(13,13,13,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F4F1;font-size:13px;font-weight:400;line-height:1.45;letter-spacing:0;padding:9px 13px;border-radius:10px;box-shadow:0 10px 30px rgba(13,13,13,.18);display:none;pointer-events:none;z-index:5;white-space:normal;transform:translateX(-50%)}
+.chips .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(13,13,13,.82)}
+.chips .tip.flip-l{left:0;transform:none}
+.chips .tip.flip-l::after{left:24px}
+.chips .tip.flip-r{left:auto;right:0;transform:none}
+.chips .tip.flip-r::after{left:auto;right:18px}
+.chips li:hover .tip,.chips li:focus .tip{display:block;animation:tip-in .22s var(--ease) both}
+.chips li:hover .tip.flip-l,.chips li:focus .tip.flip-l,.chips li:hover .tip.flip-r,.chips li:focus .tip.flip-r{animation-name:tip-in-edge}
+@keyframes tip-in{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes tip-in-edge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stack .ch{display:inline-block}
+.stack mark{transition:transform .45s var(--ease)}
+.stack.is-tooling mark{transform:rotate(-2deg) scale(1.02)}
+.stack .ch.wave{animation:ch-wave .6s var(--ease) both;animation-delay:calc(var(--i) * 22ms)}
+@keyframes ch-wave{0%{transform:none}40%{transform:translateY(-.09em)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.stack .ch.wave{animation:none}.stack.is-tooling mark{transform:none}}
