@@ -6,10 +6,6 @@
   var canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var soundFromY = null;
 
-  if (!canHover) clips.forEach(function (clip) {
-    clip.querySelector(".clip-hint-text").textContent = "Tap to play";
-  });
-
   function vid(clip) { return clip.querySelector("video"); }
 
   function play(clip) {
