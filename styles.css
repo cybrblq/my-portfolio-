@@ -234,3 +234,14 @@ a.row:hover .fan img:nth-child(3){transform:translateY(6px) rotate(7deg)}
   .clip-play::before{left:18px;top:14px;border-width:8px 0 8px 12px}
   .clip-sound{right:8px;bottom:8px;width:32px;height:32px}
 }
+.notes-links .pill.dark:hover{background:var(--accent);color:var(--ink)}
+.notes-links .pill.line:hover{background:var(--card);color:var(--ink)}
+
+/* What I ship with: tool details on hover */
+.chips li{position:relative;cursor:default;transition:background-color .2s,color .2s}
+.chips li:hover,.chips li:focus-visible{background:var(--ink);color:var(--paper)}
+.chips li:focus-visible{outline:none}
+.chips .tip{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(260px,80vw);background:var(--accent);color:var(--ink);font-size:14px;font-weight:500;line-height:1.4;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink);display:none;pointer-events:none;z-index:5;white-space:normal}
+.chips .tip.flip{left:auto;right:0}
+.chips li:hover .tip,.chips li:focus .tip{display:block;animation:tip-in .2s var(--ease)}
+@keyframes tip-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
